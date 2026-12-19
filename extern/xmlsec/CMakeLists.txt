@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: MIT
 
-set(XMLSEC_VERSION 1.3.13)
-set(XMLSEC_SHA256SUM 7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5)
+set(XMLSEC_VERSION 1.3.14-rc1)
+set(XMLSEC_SHA256SUM 897eb16569c04eacffff9796aa2d920b012687b6a84b89d38441d4e7748c1d04)
 
 if (NOT ODFSIG_INTERNAL_XMLSEC)
     find_package(PkgConfig REQUIRED)
@@ -79,7 +79,7 @@ else ()
         message(FATAL_ERROR "ODFSIG_INTERNAL_XMLSEC is ON but git is not found!")
     endif()
     ExternalProject_Add(extern-xmlsec-project
-        URL https://github.com/lsh123/xmlsec/releases/download/1.3.13/xmlsec1-${XMLSEC_VERSION}.tar.gz
+        URL https://github.com/lsh123/xmlsec/releases/download/1.3.14-rc1/xmlsec1-${XMLSEC_VERSION}.tar.gz
         URL_HASH SHA256=${XMLSEC_SHA256SUM}
         DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/extern/tarballs
         BUILD_IN_SOURCE ON

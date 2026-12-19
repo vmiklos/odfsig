@@ -23,6 +23,7 @@ else ()
         CONFIGURE_COMMAND ${CMAKE_COMMAND}
             -Wno-dev
             -DBUILD_SHARED_LIBS=OFF
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON
             -DENABLE_GNUTLS=OFF
             -DENABLE_OPENSSL=OFF
             -DENABLE_COMMONCRYPTO=OFF

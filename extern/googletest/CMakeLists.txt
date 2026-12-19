@@ -16,6 +16,7 @@ else ()
         URL_HASH SHA256=${GOOGLETEST_SHA256SUM}
         DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/extern/tarballs
         CONFIGURE_COMMAND ${CMAKE_COMMAND}
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON
             -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
             -Dgtest_force_shared_crt=ON
             <SOURCE_DIR>
