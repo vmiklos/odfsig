@@ -9,12 +9,14 @@ if (NOT ODFSIG_INTERNAL_ZLIB)
     find_package(ZLIB REQUIRED)
 else ()
     include(ExternalProject)
+    include(GNUInstallDirs)
 
     ExternalProject_Add(extern-zlib-project
         URL https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz
         URL_HASH SHA256=${ZLIB_SHA256SUM}
         DOWNLOAD_DIR ${CMAKE_SOURCE_DIR}/extern/tarballs
         CONFIGURE_COMMAND ${CMAKE_COMMAND}
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON
             -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
             <SOURCE_DIR>
         )
@@ -25,7 +27,7 @@ else ()
         set_property(TARGET z PROPERTY IMPORTED_LOCATION ${INSTALL_DIR}/lib/zs.lib)
         set_property(TARGET z PROPERTY IMPORTED_LOCATION_DEBUG ${INSTALL_DIR}/lib/zsd.lib)
     else ()
-        set_property(TARGET z PROPERTY IMPORTED_LOCATION ${INSTALL_DIR}/lib/libz.a)
+        set_property(TARGET z PROPERTY IMPORTED_LOCATION ${INSTALL_DIR}/${CMAKE_INSTALL_LIBDIR}/libz.a)
     endif ()
 
     add_dependencies(z extern-zlib-project)
